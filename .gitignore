@@ -1,0 +1,27 @@
+# Keys extracted from YOUR install: never commit
+local/
+*.keys.json
+keys*.json
+# Save files and game data: never commit (copyrighted / personal)
+*.bin
+*.BIN
+*.SFO
+*.sfo
+*.PNG
+*.mcr
+*.mcd
+*.mcs
+*.srm
+*.dll
+Saved/
+ULES*/
+ULJS*/
+# Build and output
+dist/
+build/
+out/
+output/
+converted/
+*.spec
+__pycache__/
+*.pyc

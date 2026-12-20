@@ -1,0 +1,77 @@
+[h1]Transfer your PSP save to Tales of Eternia Remastered[/h1]
+
+This guide shows how to move a PSP save of Tales of Eternia (ULES00176) to the PC Remastered version with the free tool [b]Aurora[/b]. You keep your party, levels, items, gald, artes and story progress.
+
+[b]Download:[/b] https://github.com/coolnik1221/Aurora-Save/releases
+
+[h2]Testers wanted[/h2]
+This tool is in public testing. Every save is different, so each report helps. Please convert your save, play it for a while (menus, battles, area changes, the world map), and report the result on the GitHub page (Issues > New issue > Save test report). Reports of saves that work are useful too.
+
+[h2]Before you start[/h2]
+[list]
+[*]Windows 10 or 11, and the game installed from Steam.
+[*]A PSP save folder of Tales of Eternia, for example ULES00176-000. It must hold DATA.BIN and PARAM.SFO. You get it from a real PSP (PSP/SAVEDATA on the memory stick) or from PPSSPP (memstick/PSP/SAVEDATA). The save does [b]not[/b] need to be decrypted first. Aurora does that.
+[*]At least one save made on PC. Start a new game and save one time.
+[*]Use only games and saves that you own.
+[/list]
+
+[h2]Step 1: Back up[/h2]
+Copy this folder to a safe place:
+[code]%LOCALAPPDATA%\BANDAI NAMCO Entertainment\Tales of Eternia Remastered\Saved[/code]
+Then turn [b]Steam Cloud off[/b] for the game (Properties > General). If you do not, Steam can put the old files back.
+
+[h2]Step 2: Get Aurora running[/h2]
+[list]
+[*][b]Exe:[/b] start Aurora.exe. If the release has no exe, double-click build_exe.bat one time (it needs Python 3.7+ only to build).
+[*][b]From source:[/b] double-click run_gui.bat. It finds Python and installs what it needs.
+[/list]
+
+[h2]Step 3: Convert[/h2]
+[olist]
+[*]Check the [b]PC Saved folder[/b]. Aurora finds it automatically. Click [b]Scan[/b] to see the free slots.
+[*]Select the PC game folder and click [b]Extract keys[/b]. The key comes from your own install. The tool does not include it.
+[*]Click [b]Add[/b] and select your PSP save folder (for example ULES00176-000). You can add more than one.
+[*]Click [b]Convert[/b]. Each save goes into the next free slot. The log must show that the PSP hash check and the self-check pass.
+[*]Close the game. Click [b]Install[/b]. The tool makes a zip backup of the Saved folder first.
+[/olist]
+
+[h2]Step 4: Load[/h2]
+Start the game and open Load. Load the new slot, then save once in game. This refreshes the slot information in the load menu.
+
+[h2]How it works (short)[/h2]
+A save port is one of three levels:
+[table]
+[tr][th]Level[/th][th]What changes[/th][th]What the tool must do[/th][/tr]
+[tr][td]1. Byte swap[/td][td]Only byte order, checksum, encryption[/td][td]Swap each field with the correct width[/td][/tr]
+[tr][td]2. Translation[/td][td]Same fields, moved or resized blocks[/td][td]Copy blocks to new places and swap[/td][/tr]
+[tr][td]3. Reconstruction[/td][td]Different layout or flag order[/td][td]Decode the meaning, write the PC form[/td][/tr]
+[/table]
+Eternia game data is [b]level 1[/b], and the easiest port so far: the PC remaster runs the ported PSP code, so the game data has the same layout, at the same offsets, and even the same byte order. Only the wrapper is different. The tool decrypts the PSP save (and checks it against the hash in PARAM.SFO), copies the game data into the PC save, and writes the PC encryption and checksum. One small level 3 rule: the PSP stores the character names as text, and the PC stores text IDs in those fields, so the tool keeps the IDs from your PC save. Your PC save gives only the container, the thumbnail and a small PC-only area (slot number, save time). The tool never invents a game value.
+
+[h2]Tested with the following data[/h2]
+[table]
+[tr][th]Save[/th][th]Content[/th][th]Result on PC[/th][/tr]
+[tr][td]Author's PSP slot 000[/td][td]Reid Lv 68, 1,346,376 gald[/td][td]Works: the data matches the same save in PPSSPP[/td][/tr]
+[tr][td]Author's PSP slot 001[/td][td]Second save from the same game[/td][td]Works: the data matches the same save in PPSSPP[/td][/tr]
+[/table]
+
+[h2]Known issues[/h2]
+[list]
+[*]Only the EU PSP version (ULES00176) was tested. The Japanese version (ULJS00015) should work, but it is not tested.
+[*]Until you save once in game, the load menu can show some details and the picture from your template save.
+[*]Battles and other story points are not fully tested.
+[/list]
+
+[h2]What about PS1 saves?[/h2]
+The PSP game is a port of the PS1 game (Tales of Eternia in Japan, Tales of Destiny II in North America). Thus a PS1 to PC converter is possible in theory, but it is a different job:
+[table]
+[tr][th]Part[/th][th]PSP to PC (Aurora)[/th][th]PS1 to PC (possible)[/th][/tr]
+[tr][td]Encryption[/td][td]PSP savedata encryption[/td][td]None. Memory card files (.mcd, .mcr, .gme, .mcs) can be read directly[/td][/tr]
+[tr][td]Checksum[/td][td]Hash in PARAM.SFO[/td][td]The game's own checksum. It must be found, but the tool only needs to read it[/td][/tr]
+[tr][td]Data layout[/td][td]Same as PC (level 1)[/td][td]Probably different: the PSP port added content and changed the save size. Most likely level 3[/td][/tr]
+[tr][td]Text[/td][td]Same game[/td][td]Tales of Destiny II has its own translation, and the Japanese PS1 save can be different again[/td][/tr]
+[/table]
+The plan, if I do it: read the save from the memory card file, compare PS1 and PSP saves at the same point in the game, and map each field to the PSP layout. Then Aurora's PSP to PC step does the rest. If the layouts are too different, I will stop and say so here. [b]No promises.[/b] If you have PS1 saves of Tales of Eternia or Tales of Destiny II, especially together with a PSP save at the same point, please share them on the GitHub page.
+
+[h2]Problems?[/h2]
+Restore your backup, then report the problem on the GitHub page with the Save test report template. Attach the converter log, the game's Player.log (copy it right after a problem) and, if you can, the save.
